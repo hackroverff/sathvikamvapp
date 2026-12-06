@@ -41,6 +41,10 @@ Do **not** run the fresh schema over an existing store. Back up the production d
 
 For a brand-new Supabase project, use `supabase/schema.sql`; it contains the final v5 schema overlay. This workspace cannot execute SQL against your live Supabase project, so verify migrations, Auth, billing and owner/staff RLS in a non-production project first. Real-database tests have not been performed here.
 
+## Export troubleshooting
+
+If an export reports that `public.stock_adjustments` is missing from the Supabase schema cache, check **Supabase → Table Editor** for that table. It is created by `migration_v4.sql`; if absent, apply the required migrations in order from the instructions above. If it exists, refresh the PostgREST schema cache from **SQL Editor** by running `NOTIFY pgrst, 'reload schema';`, then reload the app and retry. The exporter now still downloads available datasets when an optional audit/phase table is missing and names omitted tables in its completion message; missing-table history cannot be included until the table is available.
+
 ## Pricing, suppliers, returns and expiry
 
 - Customer savings = `(MRP − selling price) / MRP × 100`; unit profit = `selling price − buying price`; profit % = `unit profit / selling price × 100`; markup % = `unit profit / buying price × 100` (shown on owner product detail). Selling price cannot exceed MRP.
